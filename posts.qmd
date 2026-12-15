@@ -4,6 +4,8 @@ listing:
     contents: 
       - "posts/**/*.qmd"
       - "!posts/current/**"
+      - "!posts/README-new-room-workflow.html"
+      - "!posts/notes.html"
     sort: "date desc"
     type: default
     categories: true

@@ -16,8 +16,6 @@ website:
     right:
       - text: "Home"
         href: index.html
-      - text: "Projects"
-        href: projects
       - text: "Blog"
         href: posts.html
       - icon: rss
