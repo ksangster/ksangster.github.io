@@ -20,7 +20,7 @@ draft: false
   2. **Based on the title, what files are transferred?** Six files transferred via Trivial File Transfer Protocol (TFTP): `instructions.txt`, `plan`, `program.deb`, `picture1.bmp`, `picture2.bmp`, and `picture3.bmp`.
   3. **Where is the flag hidden?** Embedded inside `picture3.bmp` using `steghide` and protected with a passphrase recovered from the network traffic.
 
----
+
 
 ## 2. Provided Artifacts & Integrity Verification
 
@@ -28,13 +28,13 @@ draft: false
 | :--- | :--- | :--- | :--- |
 | `tftp.pcapng` | `pcapng capture file` | `50 MB` | `11b8fa4469bcdc8dd62140ee71621c526d8b4d04b7b6b5304053171bb0c04903` |
 
----
+
 
 ## 3. Environment & Tooling
 * **OS / Analysis VM:** Kali Linux
 * **Tools Used:** `Wireshark`, `CyberChef`, `binwalk`, `strings`, `exiftool`, `steghide`, `zsteg`, [dCode.fr](https://dcode.fr), [Aperi'Solve](https://aperisolve.com)
 
----
+
 
 ## 4. Investigation Log & Confirmed Findings
 
@@ -70,7 +70,7 @@ draft: false
 * **Image Triage (`picture1.bmp` – `picture3.bmp`):**
   * *Observation:* Standard metadata (`exiftool`) and `strings` checks returned no anomalies. Running `zsteg -a` flagged potential OpenPGP/binary data at the end of `picture3.bmp`, confirming hidden payload presence.
 
----
+
 
 ## 5. Solution & Flag Extraction
 
@@ -91,7 +91,7 @@ draft: false
 academy{REDACTED}
 ```
 
----
+
 
 ## 6. MITRE ATT&CK® Framework Mapping
 
@@ -102,7 +102,7 @@ academy{REDACTED}
 | **Command and Control** | `T1105` | Ingress Tool Transfer | Transferring the `steghide` Debian installer (`program.deb`) across the network to stage the steganography utility. |
 | **Exfiltration** | `T1048.003` | Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol | Using cleartext UDP-based TFTP to move the steganographically disguised flag out of the environment. |
 
----
+
 
 ## 7. Key Takeaways & Lessons Learned
 * **Protocol Awareness:** TFTP transmits files in cleartext over UDP, making Wireshark's **Export Objects** feature the fastest way to reconstruct transferred payloads.
@@ -110,7 +110,7 @@ academy{REDACTED}
 * **Read Clues Carefully:** The passphrase was hidden in plain sight inside the decoded `plan` message rather than requiring brute-force cracking.
 * **Steganography Tooling:** While `zsteg` is great for detecting LSB anomalies and appended data in PNG/BMP files, `steghide` uses a pseudo-random bit-distribution algorithm that requires the matching tool and passphrase for extraction.
 
----
+
 
 ## 8. picoCTF/CyLab Forensics Track Record
 ![picoCTF Forensics Track Record](../images/picoCTF-forensics-path.png)

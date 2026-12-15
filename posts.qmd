@@ -1,7 +1,9 @@
 ---
 title: "Blog"
 listing:
-    contents: posts/*/*.qmd
+    contents: 
+      - "posts/**/*.qmd"
+      - "!posts/current/**"
     sort: "date desc"
     type: default
     categories: true

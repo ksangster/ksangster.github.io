@@ -2,9 +2,11 @@ project:
   type: website
   resources:
     - resume.pdf
+  
 
 website:
   title: "Kyle Sangster"
+  draft-mode: unlinked
   navbar:
     # left:
     #   - href: index.qmd

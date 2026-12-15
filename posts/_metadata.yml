@@ -11,3 +11,17 @@ citation: false
 # comments:
 #   utterances:
 #     repo: quarto-dev/quarto-docs
+
+author: "ksngstr"
+
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-title: "Contents"
+    code-copy: true
+    code-overflow: wrap
+    theme: "cosmo"
+    highlight-style: github
+
+
