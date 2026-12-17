@@ -4,7 +4,7 @@ title: "Advent of Cyber 2026 SQ1: The Unwinnable Game"
 description: "Take back the town's files, work your way onto the machine behind the portal, and find out who's really running it."  
 date: "2026-12-08"  
 categories: [TryHackMe, Advent of Cyber, Write-Up]  
-draft: false
+draft: true
 ---
 
 
